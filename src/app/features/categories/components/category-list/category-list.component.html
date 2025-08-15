@@ -1,0 +1,80 @@
+
+<h3> <p>Listado de categorias</p> </h3>
+
+<form [formGroup]="frmCategoryList" class="row g-3" (submit)="onSubmit()">
+  <div class="col-auto">
+    <label for="descripcion" >Descripciòn</label>
+    <input type="text" formControlName="descripcion" class="form-control" id="descripcion" value="">
+  </div>
+  <div class="col-auto">
+    <samp ></samp>
+    <button type="submit" class="btn btn-primary me-2" style="margin-top: 15px;" >
+      <i class="bi bi-search-heart"></i>
+      Buscar
+    </button>
+    <button type="button" (click)="limpiar()" class="btn btn-secondary me-2" style="margin-top: 15px;">
+      <i class="bi bi-trash-fill"></i>
+      Limpiar
+    </button>
+    <button type="button"  (click)="nuevo()" class="btn btn-success" style="margin-top: 15px;">
+      <i class="bi bi-plus-circle-fill"></i>
+      Nuevo
+    </button>
+
+  </div>
+
+</form>
+
+<table class="table table-success table-striped-columns">
+
+  <thead>
+
+    <th>Id</th>
+    <th>Nombre</th>
+    <th>Descripción</th>
+    <!--<th style="text-align: center;">Image</th>-->
+    <th style="width: 220px; text-align: center;">Acción</th>
+  </thead>
+
+  <tbody>
+    <!-- {{pagedItems | json}} -->
+    @for (category of pagedItems; track category.id) {
+    <tr>
+      <td> {{ category.id}}</td>
+      <td> {{ category.nombre | uppercase}}</td>
+      <td> {{ category.descripcion}}</td>
+      <!--<td style="text-align: center;"><img src={{category.image}} alt="Category Image" style="height: 80px; width: 80px;"> </td>-->
+      <!-- <td> {{ category.image}} </td> -->
+      <td style="width: 220px; text-align: center;">
+          <!-- <a  [routerLink] ="['/products/details', product.id]"  class="btn btn-info">Info</a> -->
+
+          <!-- <a  [routerLink] ="['/products/details', product.id]"  class="btn btn-secondary"><i class="bi bi-pen"></i>Edit</a> -->
+
+          <button type="button"  (click)="edit(category)" class="btn btn-secondary me-2" style="margin-top: 15px;">
+              <i class="bi bi-pen"></i>
+                Editar
+          </button>
+
+          <button type="button"  (click)="eliminar(category)" class="btn btn-warning" style="margin-top: 15px;">
+              <i class="bi bi-trash3"></i>
+                Eliminar
+          </button>
+      </td>
+    </tr>
+    }
+  </tbody>
+
+<!--   <tfoot>
+    <td colspan="3" style="text-align: right;">
+      <b>  Record count {{totalItems}} </b>
+    </td>
+  </tfoot> -->
+</table>
+<div class="row">
+    <div class="col-xs-12 col-12">
+      <pagination [totalItems]="totalItems" [(ngModel)]="currentPage" (pageChanged)="pageChanged($event)"></pagination>
+    </div>
+</div>
+
+
+

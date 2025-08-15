@@ -1,0 +1,97 @@
+<h2>{{ modoActualizar ? ' Actualizar Libro' : 'Registrar Libro' }}</h2>
+<form [formGroup]="frmBookDetails" >
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input type="text" formControlName="nombre" class="form-control" id="nombre" placeholder=""
+        [ngClass]="{ 'is-invalid': fp['nombre'].errors }"
+        >
+         @if (fp['nombre'].errors) {
+        <div class="invalid-feedback">
+          @if (fp['nombre'].errors['required']) {
+          <div>El nombre es requerido</div>
+          } @if (fp['nombre'].hasError('minlength')) {
+          <div>
+            El nombre es requerido y debe tener como mímino
+            {{ fp["nombre"].errors["minlength"].requiredLength }} caracteres
+          </div>
+          } @if (fp['nombre'].hasError('maxlength')) {
+          <div>
+            El nombre es requerido y debe tener como máxino
+            {{ fp["nombre"].errors["maxlength"].requiredLength }} caracteres
+          </div>
+          }
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="mb-3">
+        <label for="descripcion" class="form-label">Descripción</label>
+        <textarea class="form-control" formControlName="descripcion"  id="descripcion" rows="3"
+         [ngClass]="{ 'is-invalid': fp['descripcion'].errors }"></textarea>
+         @if (fp['descripcion'].errors) {
+        <div class="invalid-feedback">
+          @if (fp['descripcion'].errors['required']) {
+          <div>La descripcion es requerido</div>
+          } @if (fp['descripcion'].hasError('minlength')) {
+          <div>
+            La descripcion es requerido y debe tener como mímino
+            {{ fp["descripcion"].errors["minlength"].requiredLength }} caracteres
+          </div>
+          } @if (fp['descripcion'].hasError('maxlength')) {
+          <div>
+            La descripcion es requerido y debe tener como máxino
+            {{ fp["descripcion"].errors["maxlength"].requiredLength }} caracteres
+          </div>
+          }
+        </div>
+        }
+      </div>
+      </div>
+    </div>
+  <div class="row">
+    <div class="col-sm-6">
+      <div class="mb-3">
+
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="mb-3">
+        <label for="price" class="form-label">Categoria</label>
+        <!--
+        <input class="form-control"  formControlName="category"  id="category"
+          [ngClass]="{ 'is-invalid': fp['category'].errors }"
+        /> -->
+        <select class="form-select" formControlName="categoryId"
+        [ngClass]="{ 'is-invalid': fp['categoryId'].errors }" >
+          <option value="">seleccione</option>
+          @for (category of categories; track category.id) {
+            <option value="{{category.id}}">{{category.nombre}}</option>
+          }
+        </select>
+        @if (fp['categoryId'].errors) {
+            <div class="invalid-feedback">
+              @if (fp['categoryId'].errors['required']) {
+              <div>El category es requerido</div>
+              }
+            </div>
+          }
+      </div>
+      </div>
+  </div>
+  <div class="row">
+    <div class="col-sm-6">
+      <button type="button" (click)="grabar()" class="btn btn-primary me-3"><i class="bi bi-save"></i>{{ modoActualizar ? ' Actualizar' : ' Grabar' }}</button>
+      <button type="button" (click)="cancelar()" class="btn btn-secondary me-3"><i class="bi bi-backspace"></i> Cancelar</button>
+
+    </div>
+    <div class="col-sm-2">
+
+    </div>
+  </div>
+</form>
+

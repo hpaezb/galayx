@@ -1,0 +1,98 @@
+
+<h3> <p>Listado de libros</p> </h3>
+
+<form [formGroup]="frmBookList" class="row g-3" (submit)="onSubmit()">
+  <div class="col-auto">
+    <label for="title" >Categoria</label>
+    <select class="form-select" aria-label=""  formControlName="categoryId">
+      <option value="0">seleccione</option>
+      @for (category of categories; track category.id) {
+        <option value="{{category.id}}">{{category.nombre}}</option>
+      }
+    </select>
+    </div>
+
+  <div class="col-auto">
+    <label for="nombre" >Nombre</label>
+    <input type="text" formControlName="nombre" class="form-control" id="nombre" value="">
+  </div>
+  <div class="col-auto">
+    <samp ></samp>
+    <button type="submit" class="btn btn-primary me-2" style="margin-top: 15px;" >
+      <i class="bi bi-search-heart"></i>
+      Buscar
+    </button>
+    <button type="button" (click)="limpiar()" class="btn btn-secondary me-2" style="margin-top: 15px;">
+      <i class="bi bi-trash-fill"></i>
+      Limpiar
+    </button>
+    <button type="button"  (click)="nuevo()" class="btn btn-success" style="margin-top: 15px;">
+      <i class="bi bi-plus-circle-fill"></i>
+      Nuevo
+    </button>
+
+  </div>
+  <div class="col-auto">
+      <!--<pagination [totalItems]="totalItems" [(ngModel)]="currentPage" (pageChanged)="pageChanged($event)"></pagination>-->
+  </div>
+</form>
+
+<table class="table table-success table-striped-columns">
+
+  <thead>
+
+    <th>Id</th>
+    <th>Categoria</th>
+    <th>Nombre</th>
+    <th>Descripcion</th>
+    <th style="width: 220px; text-align: center;">Acción</th>
+  </thead>
+
+  <tbody>
+    @for (book of pagedItems; track book.id) {
+    <tr>
+      <td> {{ book.id}}</td>
+      <td> {{ book.categoria.nombre}}</td>
+      <td> {{ book.nombre}}</td>
+      <td> {{ book.descripcion}}</td>
+      <td style="width: 220px; text-align: center;">
+          <!--<a  [routerLink] ="['/products/details', book.id]"  class="btn btn-info">Info</a>-->
+
+          <!--<a  [routerLink] ="['/products/details', book.id]"  class="btn btn-secondary"><i class="bi bi-pen"></i>Edit</a>-->
+
+          <button type="button"  (click)="edit(book)" class="btn btn-secondary me-2" style="margin-top: 15px;">
+              <i class="bi bi-pen"></i>
+                Editar
+            </button>
+
+           <button type="button"  (click)="eliminar(book)" class="btn btn-warning" style="margin-top: 15px;">
+              <i class="bi bi-trash3"></i>
+                Eliminar
+            </button>
+
+      </td>
+    </tr>
+    }
+  </tbody>
+  <!--
+  <tfoot>
+
+    <td colspan="3" style="text-align: right;">
+      <b>  Record count {{totalItems}} </b>
+    </td>
+
+  </tfoot>
+  -->
+</table>
+  <div class="row">
+      <div class="col-xs-12 col-12">
+        {{totalItems}}
+        <pagination [totalItems]="totalItems" [(ngModel)]="currentPage" (pageChanged)="pageChanged($event)"></pagination>
+      </div>
+<!--       <pre class="card card-block card-header mb-3">
+           Page changed to: {{page}}
+      </pre> -->
+  </div>
+
+
+
